@@ -1,0 +1,28 @@
+{
+	"name": "course",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"start": "vinext start"
+	},
+	"dependencies": {
+		"react": "latest",
+		"react-dom": "latest"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.10",
+		"@tailwindcss/postcss": "latest",
+		"@types/node": "latest",
+		"@types/react": "latest",
+		"@types/react-dom": "latest",
+		"@vitejs/plugin-rsc": "^0.5.41",
+		"tailwindcss": "latest",
+		"typescript": "latest",
+		"vinext": "^1.4.8",
+		"vite": "^8.4.2"
+	},
+	"packageManager": "bun@1.4.1"
+}
