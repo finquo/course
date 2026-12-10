@@ -5,7 +5,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vite dev",
-		"build": "vite build",
+		"build": "vite build \u0026\u0026 bun scripts/export-static.mjs",
 		"start": "vinext start"
 	},
 	"dependencies": {
