@@ -7,3 +7,5 @@ next-env.d.ts
 
 tsconfig.tsbuildinfo
 env.d.ts
+
+# src/data.json

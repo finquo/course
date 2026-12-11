@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from "next";
-import { IconsSprite } from "../components/icons-sprite";
-import { Brand } from "../components/ui";
+import { BUNDLE_OFFER, PRICE_LABEL } from "@/lib/pricing";
+import { IconsSprite } from "../_components/icons-sprite";
+import { Brand } from "../_components/ui";
 
 export const metadata: Metadata = {
 	title: "Finquo Junior | Terms, privacy and refund policy",
@@ -107,19 +108,22 @@ export default function PoliciesPage() {
 					>
 						<li style={{ marginBottom: 6 }}>
 							Each course costs{" "}
-							<b style={{ color: "var(--ink)" }}>₹1,950, including GST</b>, paid
-							once. There is no subscription.
+							<b style={{ color: "var(--ink)" }}>
+								{PRICE_LABEL}, including GST
+							</b>
+							, paid once. There is no subscription.
 						</li>
 						<li style={{ marginBottom: 6 }}>
 							The price is the{" "}
 							<b style={{ color: "var(--ink)" }}>same in every country</b>, for
 							every level and for both languages (English and Malayalam).
 						</li>
-						<li style={{ marginBottom: 6 }}>
-							When you buy{" "}
-							<b style={{ color: "var(--ink)" }}>2 or more courses</b> together,
-							you get <b style={{ color: "var(--ink)" }}>10% off</b> the total.
-						</li>
+						{BUNDLE_OFFER && (
+							<li style={{ marginBottom: 6 }}>
+								Buy courses together and get{" "}
+								<b style={{ color: "var(--ink)" }}>{BUNDLE_OFFER}</b>.
+							</li>
+						)}
 						<li style={{ marginBottom: 6 }}>
 							Offer prices may change in the future. The price you pay is the
 							one shown when you enrol.

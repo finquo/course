@@ -1,6 +1,7 @@
-﻿import { IconsSprite } from "./components/icons-sprite";
-import { LandingPage } from "./components/landing-page";
-import { COURSES, PRICE } from "./lib/constants";
+﻿import { COURSES } from "@/lib/constants";
+import { coursePrice } from "@/lib/pricing";
+import { IconsSprite } from "./_components/icons-sprite";
+import { LandingPage } from "./_components/landing-page";
 
 const courseSchema = {
 	"@context": "https://schema.org",
@@ -16,7 +17,7 @@ const courseSchema = {
 		},
 		offers: {
 			"@type": "Offer",
-			price: String(PRICE),
+			price: String(coursePrice(c.id).payable),
 			priceCurrency: "INR",
 			category: "Paid",
 		},

@@ -1,6 +1,6 @@
 # Finquo Junior recorded-course landing page
 
-Two static pages: `/` (landing) and `/policies`. No backend; enrol buttons open WhatsApp.
+Two static pages: `/` (landing) and `/policies`. No backend. Enrol buttons redirect to `https://APP_DOMAIN/payment?courses=["l1","l2"]&currency=INR` (`paymentLink` in `src/lib/pricing.ts`); the app handles payment. WhatsApp is only for questions.
 
 ## Rules
 
@@ -30,7 +30,7 @@ This is not a stock Next.js app: `next build` is not used.
 | Dev       | `bun run dev`                               |
 | Build     | `bun run build`                             |
 | Typecheck | `bunx varlock codegen && bunx tsc --noEmit` |
-| Lint      | `bunx biome check app`                      |
+| Lint      | `bunx biome check app src scripts`          |
 
 - `env.d.ts` is generated and gitignored, so run `varlock codegen` before `tsc` on a fresh clone.
 - Biome already reports `useValidAnchor` errors on the smooth-scroll links, plus CSS specificity warnings. Checking `.` also picks up `demo/` and SVGs in `public/`.
@@ -38,14 +38,25 @@ This is not a stock Next.js app: `next build` is not used.
 
 ## Layout
 
-- `app/lib/constants.ts`: courses, prices, testimonials, screenshots, WhatsApp and payment links. Edit content here first.
-- `app/components/landing-page.tsx`: all landing sections and interactions (client component).
-- `app/components/icons-sprite.tsx`: logo and icon `<symbol>`s, used through `<Icon id="i-..." />`.
+- `src/lib/constants.ts`: courses, testimonials, screenshots and the WhatsApp number. Edit content here first.
+- `src/lib/pricing.ts`: price quotes, discount copy and `paymentLink`. `pricing-schema.ts`: zod schema, imported by the script only (types excepted). `course-ids.ts`: `COURSE_IDS`, read from `LEVEL_1_ID` to `LEVEL_3_ID`; never type an id as a literal.
+- `scripts/fetch-pricing.ts`: build-time download of prices into `src/data.json` (gitignored).
+- `app/_components/landing-page.tsx`: all landing sections and interactions (client component).
+- `app/_components/icons-sprite.tsx`: logo and icon `<symbol>`s, used through `<Icon id="i-..." />`.
+- `src/` holds shared code and is imported as `@/...` (`@/*` maps to `src/*`); don't use relative paths into it.
 - `app/globals.css`: plain CSS copied from the design, with class names such as `.hero` and `.btn`. Not Tailwind utilities.
 - `app/page.tsx`: course JSON-LD. `app/layout.tsx`: metadata, fonts, favicon, share image.
 - `demo/`: local, self-ignored copy of the **first** design. Out of date; don't copy from it.
 
-Some text is typed directly in JSX, not taken from constants: the FAQ prices, the ₹29,000 live programme price, and all of `app/policies/page.tsx` (including ₹1,950). Search the whole of `app/` when a price or term changes.
+Prices and bundle discounts come from the app; never type them into JSX. The ₹29,000 live programme price is still typed in `landing-page.tsx`.
+
+## Pricing data
+
+- `bun run dev` and `bun run build` first run `bun run prices`. If `src/data.json` exists it is validated and used, so prices can be edited by hand until the server is ready; delete it to fetch again. Otherwise it fetches `https://APP_DOMAIN/api/courses`. If it is unreachable or fails the schema, the command fails; this is deliberate.
+- Run `bun run prices` before `tsc` on a fresh clone.
+- The highest discount tier with `count` <= courses selected applies, including `count: 1`.
+- The page shows INR only. `allowCoupons` is validated but unused here.
+- For a local mock, set `APP_DOMAIN=localhost:<port>` (plain http is used for localhost).
 
 ## Deploy
 
@@ -67,7 +78,7 @@ Some text is typed directly in JSX, not taken from constants: the FAQ prices, th
 
 The page follows the design on these; don't change them without an answer.
 
-- Price is ₹1,950 incl. GST (was ₹4,870 + GST). Older code said ₹11,950.
+- Policies say the price is the same in every country; confirm that still holds with per-currency amounts.
 - "1,200+ families" here, "190+" on finquo.ai.
 - "2 years of access" here, "Lifetime access" in the course app.
 - "5 to 6 videos per module" here; Level 1 has 6 or 7.

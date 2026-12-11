@@ -2,20 +2,26 @@
 
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import {
-	BUNDLE_OFF,
-	bundleLink,
 	COURSES,
-	enrolLink,
 	INCLUDED,
-	inr,
 	PHOTO_SLOTS,
-	PRICE,
 	PRODUCT_SHOTS,
 	TESTIMONIALS,
 	type Testimonial,
 	VIDEO_TESTIMONIAL,
 	waLink,
-} from "../lib/constants";
+} from "@/lib/constants";
+import { COURSE_IDS, type CourseId } from "@/lib/course-ids";
+import {
+	BUNDLE_OFFER,
+	coursePrice,
+	inr,
+	ORIGINAL_PRICE_LABEL,
+	PRICE_LABEL,
+	paymentLink,
+	quote,
+	SAME_PRICE,
+} from "@/lib/pricing";
 import { Icon } from "./icon";
 import { Brand, PriceBox } from "./ui";
 
@@ -84,7 +90,9 @@ export function LandingPage() {
 	const [lang, setLang] = useState("English");
 	const [grade, setGrade] = useState<number | null>(null);
 	const [showAll, setShowAll] = useState(false);
-	const [bundleIds, setBundleIds] = useState<string[]>(["l1", "l2"]);
+	const [bundleIds, setBundleIds] = useState<CourseId[]>(
+		COURSE_IDS.slice(0, 2),
+	);
 	const [scrolled, setScrolled] = useState(false);
 	const [showSticky, setShowSticky] = useState(false);
 	const [showSlots, setShowSlots] = useState(false);
@@ -155,7 +163,7 @@ export function LandingPage() {
 		return () => document.removeEventListener("click", onClick);
 	}, [course.level, lang]);
 
-	const selectCourse = (id: string) => {
+	const selectCourse = (id: CourseId) => {
 		setCourseId(id);
 		setShowAll(false);
 	};
@@ -168,7 +176,7 @@ export function LandingPage() {
 		track("grade_selected", { grade: g, level: c.level });
 	};
 
-	const onCard = (id: string, level: number, target: "course" | "buy") => {
+	const onCard = (id: CourseId, level: number, target: "course" | "buy") => {
 		selectCourse(id);
 		track(target === "course" ? "course_card_view" : "course_card_enrol", {
 			level,
@@ -177,8 +185,9 @@ export function LandingPage() {
 	};
 
 	const picked = COURSES.filter((c) => bundleIds.includes(c.id));
-	const full = picked.length * PRICE;
-	const total = full * (1 - BUNDLE_OFF);
+	const total = quote(picked.map((c) => c.id)).payable;
+	// What the same courses cost bought one at a time.
+	const full = picked.reduce((sum, c) => sum + coursePrice(c.id).payable, 0);
 	const bundleReady = picked.length >= 2;
 
 	const [lead, ...rest] = TESTIMONIALS;
@@ -262,7 +271,7 @@ export function LandingPage() {
 									)}
 								</p>
 								<div className="buyline">
-									<PriceBox />
+									<PriceBox id={course.id} />
 									<a
 										className="btn btn-primary"
 										href="#course"
@@ -439,7 +448,7 @@ export function LandingPage() {
 												English or Malayalam
 											</span>
 										</div>
-										<PriceBox />
+										<PriceBox id={c.id} />
 									</div>
 									<div className="card-acts">
 										<button
@@ -475,7 +484,10 @@ export function LandingPage() {
 								</figure>
 								<div>
 									<h3>
-										Children in different grades? Get 10% off 2 or more courses.
+										Children in different grades?{" "}
+										{BUNDLE_OFFER
+											? `Get ${BUNDLE_OFFER}.`
+											: "Buy their courses together."}
 									</h3>
 									<p>
 										Pick the levels you need. Brothers and sisters in the same
@@ -513,20 +525,30 @@ export function LandingPage() {
 										<>
 											<span className="price">{inr(total)}</span> for{" "}
 											{picked.length} courses
-											<br />
-											<s>{inr(full)}</s>
-											<span className="save">You save {inr(full - total)}</span>
+											{full > total && (
+												<>
+													<br />
+													<s>{inr(full)}</s>
+													<span className="save">
+														You save {inr(full - total)}
+													</span>
+												</>
+											)}
 										</>
+									) : BUNDLE_OFFER ? (
+										`Pick courses to get ${BUNDLE_OFFER}.`
 									) : (
-										"Pick at least 2 courses to get 10% off."
+										"Pick at least 2 courses."
 									)}
 								</div>
 								<a
 									className="btn btn-primary btn-block"
-									href={bundleReady ? bundleLink(picked, total) : undefined}
+									href={
+										bundleReady
+											? paymentLink(picked.map((c) => c.id))
+											: undefined
+									}
 									aria-disabled={bundleReady ? undefined : true}
-									target="_blank"
-									rel="noopener"
 									data-ev="bundle_enrol_click"
 									data-level={picked.map((c) => c.level).join("+")}
 								>
@@ -602,7 +624,7 @@ export function LandingPage() {
 									<h3>
 										Level {course.level}: {course.title}
 									</h3>
-									<PriceBox />
+									<PriceBox id={course.id} />
 									<fieldset className="lang">
 										<legend>Course language</legend>
 										{["English", "Malayalam"].map((l) => (
@@ -629,9 +651,7 @@ export function LandingPage() {
 									</fieldset>
 									<a
 										className="btn btn-primary btn-block"
-										href={enrolLink(course, lang)}
-										target="_blank"
-										rel="noopener"
+										href={paymentLink([course.id])}
 										data-ev="enrol_click"
 										data-level={course.level}
 									>
@@ -945,7 +965,7 @@ export function LandingPage() {
 								<h3>Recorded course</h3>
 								<div className="pricebox">
 									<div className="row">
-										<span className="price">{inr(PRICE)}</span>
+										<span className="price">{PRICE_LABEL}</span>
 										<span className="gst">incl. GST</span>
 									</div>
 								</div>
@@ -1113,9 +1133,10 @@ export function LandingPage() {
 							<details>
 								<summary>How much does a course cost?</summary>
 								<p>
-									The regular price is ₹4,870 + GST per course. The offer price
-									is ₹1,950 per course, including GST. It's the same for every
-									level and both languages.
+									The regular price is {ORIGINAL_PRICE_LABEL} + GST per course.
+									The offer price is {PRICE_LABEL} per course, including GST.
+									{SAME_PRICE &&
+										" It's the same for every level and both languages."}
 								</p>
 							</details>
 							<details>
@@ -1128,8 +1149,9 @@ export function LandingPage() {
 							<details>
 								<summary>Is there a discount for more than one course?</summary>
 								<p>
-									Yes. Buy 2 or more courses together and get 10% off, for
-									example one level for each child.{" "}
+									{BUNDLE_OFFER
+										? `Yes. Buy courses together and get ${BUNDLE_OFFER}, for example one level for each child.`
+										: "You can buy several courses together, for example one level for each child."}{" "}
 									<a href="#bundle">Build a bundle</a>.
 								</p>
 							</details>
@@ -1238,7 +1260,7 @@ export function LandingPage() {
 						<div>
 							<h2>Start with the right level today.</h2>
 							<p>
-								{inr(PRICE)} per course, including GST. One payment, 2 years of
+								{PRICE_LABEL} per course, including GST. One payment, 2 years of
 								access, no subscription.
 							</p>
 						</div>
@@ -1326,7 +1348,8 @@ export function LandingPage() {
 					<span className="nm">
 						Level {course.level}: {course.title}
 					</span>
-					<b>{inr(PRICE)}</b> <span className="gst">incl. GST</span>
+					<b>{inr(coursePrice(course.id).payable)}</b>{" "}
+					<span className="gst">incl. GST</span>
 				</div>
 				<a className="btn btn-primary" href="#buy" onClick={goTo("buy")}>
 					Enrol

@@ -5,8 +5,9 @@
 	"type": "module",
 	"scripts": {
 		"format": "biome format ./ --write",
-		"dev": "vite dev",
-		"build": "vite build && bun scripts/export-static.mjs",
+		"prices": "bun scripts/fetch-pricing.ts",
+		"dev": "bun run prices && vite dev",
+		"build": "bun run prices && vite build && bun scripts/export-static.mjs",
 		"start": "vinext start"
 	},
 	"dependencies": {
@@ -25,7 +26,8 @@
 		"typescript": "latest",
 		"varlock": "^1.26.0",
 		"vinext": "^1.4.8",
-		"vite": "^8.4.2"
+		"vite": "^8.4.2",
+		"zod": "^4.6.7"
 	},
 	"packageManager": "bun@1.4.1"
 }

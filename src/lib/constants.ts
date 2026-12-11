@@ -1,18 +1,10 @@
-﻿export const WHATSAPP_NUMBER = "919745001121";
+import { COURSE_IDS, type CourseId } from "./course-ids";
 
-// Enrol buttons open WhatsApp with the chosen course. To use a payment page instead,
-// add its URL here, e.g. "l1-English": "https://rzp.io/l/...".
-export const PAYMENT_LINKS: Record<string, string> = {};
-
-export const PRICE = 1950;
-export const PRICE_WAS = 4870;
-export const DISCOUNT_LABEL = "60% off";
-export const BUNDLE_OFF = 0.1;
-
-export const inr = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
+export const WHATSAPP_NUMBER = "919745001121";
 
 export type Course = {
-	id: string;
+	/** Matches the key in the app's pricing data. */
+	id: CourseId;
 	level: number;
 	grades: number[];
 	gradeLabel: string;
@@ -33,7 +25,7 @@ export type Course = {
 
 export const COURSES: Course[] = [
 	{
-		id: "l1",
+		id: COURSE_IDS[0],
 		level: 1,
 		grades: [4, 5, 6],
 		gradeLabel: "Grade 4 to 6",
@@ -154,7 +146,7 @@ export const COURSES: Course[] = [
 		],
 	},
 	{
-		id: "l2",
+		id: COURSE_IDS[1],
 		level: 2,
 		grades: [7, 8, 9],
 		gradeLabel: "Grade 7 to 9",
@@ -187,7 +179,7 @@ export const COURSES: Course[] = [
 		],
 	},
 	{
-		id: "l3",
+		id: COURSE_IDS[2],
 		level: 3,
 		grades: [10, 11, 12],
 		gradeLabel: "Grade 10 to 12",
@@ -352,26 +344,4 @@ export const INCLUDED = [
 
 export function waLink(message: string) {
 	return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-}
-
-export function enrolLink(course: Course, lang: string) {
-	return (
-		PAYMENT_LINKS[`${course.id}-${lang}`] ??
-		waLink(
-			`Hi Finquo Junior! I'd like to enrol my child in Financial Literacy Level ${course.level} (${course.gradeLabel}) in ${lang} at the offer price of ${inr(PRICE)} incl. GST.`,
-		)
-	);
-}
-
-export function bundleLink(courses: Course[], total: number) {
-	const key = `bundle-${courses.map((c) => c.id).join("-")}`;
-	const levels = courses
-		.map((c) => `Level ${c.level} (${c.gradeLabel})`)
-		.join(" and ");
-	return (
-		PAYMENT_LINKS[key] ??
-		waLink(
-			`Hi Finquo Junior! I'd like the course bundle with 10% off: ${levels}, ${inr(total)} in total.`,
-		)
-	);
 }
