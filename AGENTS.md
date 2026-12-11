@@ -1,0 +1,80 @@
+# Finquo Junior recorded-course landing page
+
+Two static pages: `/` (landing) and `/policies`. No backend; enrol buttons open WhatsApp.
+
+## Rules
+
+1. **Never touch anything stack-related without permission.** That covers libraries, packages and versions, build tools, config and hosting. Ask first, even if the change looks obviously better.
+2. **Don't try to be clever.** The user knows web development and the current TypeScript ecosystem better than any agent, and knows which library or stack suits each new problem. Follow their choice.
+3. **Ask when in doubt.** Questions and doubts are welcome; don't guess.
+4. **When the user shares a coding tip, record it under "Tips from the user"** in the same session, without being asked.
+
+## Tips from the user
+
+- Don't hardcode deployment URLs; use platform variables such as `VERCEL_PROJECT_PRODUCTION_URL`.
+- Declare environment variables in `.env.schema` using varlock's format. Learn the format from its docs before writing it.
+- Group assets in folders by what they are, and let the folder name replace filename prefixes.
+- When adding a replacement asset (such as a new favicon), keep the old file.
+- Prefer JSONC for config files where possible, but first confirm the tool or provider that reads the file supports it.
+
+## Stack
+
+React + vinext (Next.js API on Vite), TypeScript, Bun, Biome, varlock. Hosted on Vercel.
+This is not a stock Next.js app: `next build` is not used.
+
+## Commands
+
+| Task      | Command                                     |
+| --------- | ------------------------------------------- |
+| Install   | `bun install`                               |
+| Dev       | `bun run dev`                               |
+| Build     | `bun run build`                             |
+| Typecheck | `bunx varlock codegen && bunx tsc --noEmit` |
+| Lint      | `bunx biome check app`                      |
+
+- `env.d.ts` is generated and gitignored, so run `varlock codegen` before `tsc` on a fresh clone.
+- Biome already reports `useValidAnchor` errors on the smooth-scroll links, plus CSS specificity warnings. Checking `.` also picks up `demo/` and SVGs in `public/`.
+- `biome check --write app` reformats whole files, including ones you didn't edit. Check `git status` after.
+
+## Layout
+
+- `app/lib/constants.ts`: courses, prices, testimonials, screenshots, WhatsApp and payment links. Edit content here first.
+- `app/components/landing-page.tsx`: all landing sections and interactions (client component).
+- `app/components/icons-sprite.tsx`: logo and icon `<symbol>`s, used through `<Icon id="i-..." />`.
+- `app/globals.css`: plain CSS copied from the design, with class names such as `.hero` and `.btn`. Not Tailwind utilities.
+- `app/page.tsx`: course JSON-LD. `app/layout.tsx`: metadata, fonts, favicon, share image.
+- `demo/`: local, self-ignored copy of the **first** design. Out of date; don't copy from it.
+
+Some text is typed directly in JSX, not taken from constants: the FAQ prices, the ₹29,000 live programme price, and all of `app/policies/page.tsx` (including ₹1,950). Search the whole of `app/` when a price or term changes.
+
+## Deploy
+
+- `vercel.json` serves `dist/client` as static files. vinext writes prerendered HTML to `dist/server/prerendered-routes`, so `scripts/export-static.mjs` copies it across. Without that step `/` returns **404 NOT_FOUND**.
+- A new route needs no script change, but anything needing SSR or an API route won't work with this setup.
+
+## Environment
+
+- Declare variables in `.env.schema` (varlock format, https://varlock.dev) and read them with `import { ENV } from "varlock/env"`.
+- `VERCEL_PROJECT_PRODUCTION_URL` has no `https://`; the code adds it. Vercel must have "Automatically expose System Environment Variables" on, or share images point to `localhost:5173`.
+- `@varlock/vite-integration` needs `varlock` 1.26+.
+
+## Images
+
+- Grouped by folder, with no filename prefixes: `public/photos` (AI-generated family photos), `mentors`, `reviews`, `screens/{desktop,mobile}`, `screens/unused`.
+- `public/favicon.png` is the favicon in use; `public/banner-blobs.png` (1200×630) is the share image. Keep the older files unless asked to remove them.
+
+## Open questions for the business
+
+The page follows the design on these; don't change them without an answer.
+
+- Price is ₹1,950 incl. GST (was ₹4,870 + GST). Older code said ₹11,950.
+- "1,200+ families" here, "190+" on finquo.ai.
+- "2 years of access" here, "Lifetime access" in the course app.
+- "5 to 6 videos per module" here; Level 1 has 6 or 7.
+- The lead review's credit (parent or student) and photo consent are unconfirmed.
+- Still missing: parent report and certificate screenshots (preview slots with `/#slots`), and Level 2 and 3 lesson titles.
+
+## Working notes
+
+- Commit or push only when asked.
+- On Windows, PowerShell 5.1 writes a UTF-8 BOM. It has broken the build via `package.json` and made `^` line matches in `sed` fail. Use the editor tools or Bash to write files.

@@ -4,8 +4,9 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
+		"format": "biome format ./ --write",
 		"dev": "vite dev",
-		"build": "vite build \u0026\u0026 bun scripts/export-static.mjs",
+		"build": "vite build && bun scripts/export-static.mjs",
 		"start": "vinext start"
 	},
 	"dependencies": {
@@ -18,9 +19,11 @@
 		"@types/node": "latest",
 		"@types/react": "latest",
 		"@types/react-dom": "latest",
+		"@varlock/vite-integration": "^1.5.7",
 		"@vitejs/plugin-rsc": "^0.5.41",
 		"tailwindcss": "latest",
 		"typescript": "latest",
+		"varlock": "^1.26.0",
 		"vinext": "^1.4.8",
 		"vite": "^8.4.2"
 	},
