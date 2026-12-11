@@ -3,13 +3,12 @@
 // Either way, invalid prices stop the build.
 import "varlock/auto-load";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { ENV } from "varlock/env";
 import { z } from "zod";
 import { appOrigin } from "@/lib/app-url";
 import { pricingSchema } from "@/lib/pricing-schema";
 
 const file = "src/data.json";
-const url = `${appOrigin(ENV.APP_DOMAIN)}/api/courses`;
+const url = `${appOrigin(process.env.NEXT_PUBLIC_APP_DOMAIN)}/api/courses`;
 const useFile = existsSync(file);
 
 function fail(reason: string): never {

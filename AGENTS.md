@@ -1,4 +1,18 @@
-# Finquo Junior recorded-course landing page
+﻿# Finquo Junior recorded-course landing page
+
+Two static pages: `/` (landing) and `/policies`. No backend. Enrol buttons redirect to `https://APP_DOMAIN/payment?courses=["l1","l2"]&currency=INR` (`paymentLink` in `src/lib/pricing.ts`); the app handles payment. WhatsApp is only for questions.
+
+## Rules
+
+1. **Never touch anything stack-related without permission.** That covers libraries, packages and versions, build tools, config and hosting. Ask first, even if the change looks obviously better.
+2. **Don't try to be clever.** The user knows web development and the current TypeScript ecosystem better than any agent, and knows which library or stack suits each new problem. Follow their choice.
+3. **Ask when in doubt.** Questions and doubts are welcome; don't guess.
+4. **When the user shares a coding tip, record it under "Tips from the user"** in the same session, without being asked.
+
+## Tips from the user
+
+- Don't hardcode deployment URLs; use platform variables such as `VERCEL_PROJECT_PRODUCTION_URL`.
+- Decl# Finquo Junior recorded-course landing page
 
 Two static pages: `/` (landing) and `/policies`. No backend. Enrol buttons redirect to `https://APP_DOMAIN/payment?courses=["l1","l2"]&currency=INR` (`paymentLink` in `src/lib/pricing.ts`); the app handles payment. WhatsApp is only for questions.
 
@@ -13,6 +27,7 @@ Two static pages: `/` (landing) and `/policies`. No backend. Enrol buttons redir
 
 - Don't hardcode deployment URLs; use platform variables such as `VERCEL_PROJECT_PRODUCTION_URL`.
 - Declare environment variables in `.env.schema` using varlock's format. Learn the format from its docs before writing it.
+- Read env vars as `process.env.*` (typed by `varlock codegen`), not `ENV` from `varlock/env`.
 - Group assets in folders by what they are, and let the folder name replace filename prefixes.
 - When adding a replacement asset (such as a new favicon), keep the old file.
 - Prefer JSONC for config files where possible, but first confirm the tool or provider that reads the file supports it.
@@ -48,7 +63,7 @@ This is not a stock Next.js app: `next build` is not used.
 - `app/page.tsx`: course JSON-LD. `app/layout.tsx`: metadata, fonts, favicon, share image.
 - `demo/`: local, self-ignored copy of the **first** design. Out of date; don't copy from it.
 
-Prices and bundle discounts come from the app; never type them into JSX. The ₹29,000 live programme price is still typed in `landing-page.tsx`.
+Prices and bundle discounts come from the app; never type them into JSX. The â‚¹29,000 live programme price is still typed in `landing-page.tsx`.
 
 ## Pricing data
 
@@ -72,7 +87,7 @@ Prices and bundle discounts come from the app; never type them into JSX. The ₹
 ## Images
 
 - Grouped by folder, with no filename prefixes: `public/photos` (AI-generated family photos), `mentors`, `reviews`, `screens/{desktop,mobile}`, `screens/unused`.
-- `public/favicon.png` is the favicon in use; `public/banner-blobs.png` (1200×630) is the share image. Keep the older files unless asked to remove them.
+- `public/favicon.png` is the favicon in use; `public/banner-blobs.png` (1200Ã—630) is the share image. Keep the older files unless asked to remove them.
 
 ## Open questions for the business
 
@@ -89,3 +104,4 @@ The page follows the design on these; don't change them without an answer.
 
 - Commit or push only when asked.
 - On Windows, PowerShell 5.1 writes a UTF-8 BOM. It has broken the build via `package.json` and made `^` line matches in `sed` fail. Use the editor tools or Bash to write files.
+

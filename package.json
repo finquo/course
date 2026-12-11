@@ -5,9 +5,12 @@
 	"type": "module",
 	"scripts": {
 		"format": "biome format ./ --write",
-		"prices": "bun scripts/fetch-pricing.ts",
-		"dev": "bun run prices && vite dev",
-		"build": "bun run prices && vite build && bun scripts/export-static.mjs",
+		"env": "varlock codegen",
+		"predev": "$npm_execpath run prebuild",
+		"dev": "vite dev",
+		"prebuild": "$npm_execpath scripts/fetch-pricing.ts",
+		"build": "vite build",
+		"postbuild": "$npm_execpath scripts/export-static.ts",
 		"start": "vinext start"
 	},
 	"dependencies": {
@@ -22,6 +25,7 @@
 		"@types/react-dom": "latest",
 		"@varlock/vite-integration": "^1.5.7",
 		"@vitejs/plugin-rsc": "^0.5.41",
+		"nitro": "^3.0.261103-rc",
 		"tailwindcss": "latest",
 		"typescript": "latest",
 		"varlock": "^1.26.0",

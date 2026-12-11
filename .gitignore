@@ -4,8 +4,11 @@ node_modules
 next-env.d.ts
 /dist/
 .vinext/
+.output/
+.vercel/
 
 tsconfig.tsbuildinfo
 env.d.ts
 
 # src/data.json
+*.ignore.*

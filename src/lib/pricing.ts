@@ -1,5 +1,4 @@
 // Prices come from src/data.json, written by scripts/fetch-pricing.ts.
-import { ENV } from "varlock/env";
 import data from "@/data.json";
 import { appOrigin } from "./app-url";
 import { COURSE_IDS, type CourseId } from "./course-ids";
@@ -69,7 +68,10 @@ export const BUNDLE_OFFER = (() => {
 
 /** Checkout on the app: /payment?courses=["l1","l2"]&currency=INR */
 export function paymentLink(ids: readonly CourseId[], currency = "INR") {
-	const url = new URL("/payment", appOrigin(ENV.APP_DOMAIN));
+	const url = new URL(
+		"/payment",
+		appOrigin(process.env.NEXT_PUBLIC_APP_DOMAIN),
+	);
 	url.searchParams.set("courses", JSON.stringify(ids));
 	url.searchParams.set("currency", currency);
 	return url.href;
