@@ -4,7 +4,7 @@ import { appOrigin } from "./app-url";
 import { COURSE_IDS, type CourseId } from "./course-ids";
 import type { Pricing } from "./pricing-schema";
 
-const pricing: Pricing = data;
+const pricing = data as Pricing;
 
 export const inr = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
 
@@ -17,13 +17,13 @@ function discountFor(count: number) {
 	return best.percentage;
 }
 
-/** INR totals for a selection of courses. */
+/** IN totals for a selection of courses. */
 export function quote(ids: readonly CourseId[]) {
 	let amount = 0;
 	let original = 0;
 	for (const id of ids) {
-		amount += pricing.courses[id].amount.INR;
-		original += pricing.courses[id].originalAmount.INR;
+		amount += pricing.courses[id].amount.IN;
+		original += pricing.courses[id].originalAmount.IN;
 	}
 	return { payable: amount * (1 - discountFor(ids.length) / 100), original };
 }
@@ -66,13 +66,13 @@ export const BUNDLE_OFFER = (() => {
 		.join(" and ");
 })();
 
-/** Checkout on the app: /payment?courses=["l1","l2"]&currency=INR */
-export function paymentLink(ids: readonly CourseId[], currency = "INR") {
+/** Checkout on the app: /payment?courses=["l1","l2"]&country=IN */
+export function paymentLink(ids: readonly CourseId[], country = "IN") {
 	const url = new URL(
 		"/payment",
 		appOrigin(process.env.NEXT_PUBLIC_APP_DOMAIN),
 	);
 	url.searchParams.set("courses", JSON.stringify(ids));
-	url.searchParams.set("currency", currency);
+	url.searchParams.set("country", country);
 	return url.href;
 }

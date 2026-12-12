@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { appOrigin } from "@/lib/app-url";
 import { PRICE_LABEL } from "@/lib/pricing";
 
 const title = "Finquo Junior | Recorded Financial Literacy Courses";
@@ -7,7 +8,7 @@ const description = `Recorded financial literacy courses for Grade 4 to 12 in En
 
 // Social crawlers need absolute image URLs.
 export const metadata: Metadata = {
-	metadataBase: new URL(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`),
+	metadataBase: new URL(appOrigin(process.env.VERCEL_PROJECT_PRODUCTION_URL)),
 	title,
 	description,
 	openGraph: {

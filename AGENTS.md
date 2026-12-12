@@ -1,6 +1,6 @@
-ï»¿# Finquo Junior recorded-course landing page
+# Finquo Junior recorded-course landing page
 
-Two static pages: `/` (landing) and `/policies`. No backend. Enrol buttons redirect to `https://APP_DOMAIN/payment?courses=["l1","l2"]&currency=INR` (`paymentLink` in `src/lib/pricing.ts`); the app handles payment. WhatsApp is only for questions.
+Two static pages: `/` (landing) and `/policies`. No backend. Enrol buttons redirect to `https://APP_DOMAIN/payment?courses=["l1","l2"]&country=IN` (`paymentLink` in `src/lib/pricing.ts`); the app handles payment. WhatsApp is only for questions.
 
 ## Rules
 
@@ -14,7 +14,7 @@ Two static pages: `/` (landing) and `/policies`. No backend. Enrol buttons redir
 - Don't hardcode deployment URLs; use platform variables such as `VERCEL_PROJECT_PRODUCTION_URL`.
 - Decl# Finquo Junior recorded-course landing page
 
-Two static pages: `/` (landing) and `/policies`. No backend. Enrol buttons redirect to `https://APP_DOMAIN/payment?courses=["l1","l2"]&currency=INR` (`paymentLink` in `src/lib/pricing.ts`); the app handles payment. WhatsApp is only for questions.
+Two static pages: `/` (landing) and `/policies`. No backend. Enrol buttons redirect to `https://APP_DOMAIN/payment?courses=["l1","l2"]&country=IN` (`paymentLink` in `src/lib/pricing.ts`); the app handles payment. WhatsApp is only for questions.
 
 ## Rules
 
@@ -67,10 +67,11 @@ Prices and bundle discounts come from the app; never type them into JSX. The Ã¢â
 
 ## Pricing data
 
-- `bun run dev` and `bun run build` first run `bun run prices`. If `src/data.json` exists it is validated and used, so prices can be edited by hand until the server is ready; delete it to fetch again. Otherwise it fetches `https://APP_DOMAIN/api/courses`. If it is unreachable or fails the schema, the command fails; this is deliberate.
+- `bun run dev` and `bun run build` first run `bun run prices`. If `src/data.json` exists it is validated and used, so prices can be edited by hand until the server is ready; delete it to fetch again. Otherwise it POSTs `https://APP_DOMAIN/api/openapi/course/data` with `{ ids: [...] }` (from `COURSE_IDS`). If it is unreachable or fails the schema, the command fails; this is deliberate.
 - Run `bun run prices` before `tsc` on a fresh clone.
 - The highest discount tier with `count` <= courses selected applies, including `count: 1`.
-- The page shows INR only. `allowCoupons` is validated but unused here.
+- The page shows India (`IN`, ISO 3166-1 alpha-2) pricing only. `allowCoupons` is validated but unused here.
+- The fetch sends every course id in the JSON body as `ids`.
 - For a local mock, set `APP_DOMAIN=localhost:<port>` (plain http is used for localhost).
 
 ## Deploy
@@ -93,7 +94,7 @@ Prices and bundle discounts come from the app; never type them into JSX. The Ã¢â
 
 The page follows the design on these; don't change them without an answer.
 
-- Policies say the price is the same in every country; confirm that still holds with per-currency amounts.
+- Policies say the price is the same in every country; confirm that still holds with per-country amounts.
 - "1,200+ families" here, "190+" on finquo.ai.
 - "2 years of access" here, "Lifetime access" in the course app.
 - "5 to 6 videos per module" here; Level 1 has 6 or 7.

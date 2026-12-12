@@ -10,5 +10,5 @@ next-env.d.ts
 tsconfig.tsbuildinfo
 env.d.ts
 
-# src/data.json
+src/data.json
 *.ignore.*

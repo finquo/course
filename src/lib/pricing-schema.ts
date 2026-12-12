@@ -1,12 +1,12 @@
 import { z } from "zod";
 import { COURSE_IDS } from "./course-ids";
 
-/** Amounts in major units (rupees, dollars), keyed by ISO 4217 code. INR is required. */
+/** Amounts in major units, keyed by ISO 3166-1 alpha-2 country code. IN is required. */
 const money = z
-	.object({ INR: z.number().positive() })
+	.object({ IN: z.number().positive() })
 	.catchall(z.number().positive());
 
-/** Response of GET https://APP_DOMAIN/api/courses */
+/** Response of POST /api/openapi/course/data */
 export const pricingSchema = z.object({
 	courses: z.record(
 		z.enum(COURSE_IDS),
