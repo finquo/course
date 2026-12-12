@@ -10,18 +10,12 @@
 		"includes": [
 			"**",
 			"!**/.next",
+			"!**/.vinext",
+			"!**/.vercel",
 			"!**/.open-next",
-			"!**/.wrangler",
 			"!**/dist",
 			"!**/out",
-			"!**/.turbo",
-			"!**/dev-dist",
 			"!**/.zed",
-			"!**/.vscode",
-			"!**/routeTree.gen.ts",
-			"!**/.wrangler",
-			"!**/.source",
-			"!infra",
 			"!.github"
 		]
 	},
