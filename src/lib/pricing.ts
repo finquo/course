@@ -69,10 +69,10 @@ export const BUNDLE_OFFER = (() => {
 /** Checkout on the app: /payment?courses=["l1","l2"]&country=IN */
 export function paymentLink(ids: readonly CourseId[], country = "IN") {
 	const url = new URL(
-		"/payment",
+		"/purchase/courses",
 		appOrigin(process.env.NEXT_PUBLIC_APP_DOMAIN),
 	);
-	url.searchParams.set("courses", JSON.stringify(ids));
+	url.searchParams.set("ids", ids.join(","));
 	url.searchParams.set("country", country);
 	return url.href;
 }

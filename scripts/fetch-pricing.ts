@@ -31,20 +31,10 @@ async function download() {
 	return res.json().catch(() => fail("The response is not JSON."));
 }
 
-function readLocal(): unknown {
-	try {
-		return JSON.parse(readFileSync(file, "utf8"));
-	} catch (error) {
-		return fail(String(error));
-	}
-}
-// const data = useFile ? readLocal() : await download();
 const data = await download();
-
-console.log(JSON.stringify(data, null, 4));
 
 const result = pricingSchema.safeParse(data);
 if (!result.success) fail(z.prettifyError(result.error));
 
 writeFileSync(file, `${JSON.stringify(result.data, null, "\t")}\n`);
-console.log("Updating file");
+console.log("Created data.json file");
