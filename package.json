@@ -10,7 +10,6 @@
 		"dev": "vite dev",
 		"prebuild": "$npm_execpath scripts/fetch-pricing.ts",
 		"build": "vite build",
-		"postbuild": "$npm_execpath scripts/export-static.ts",
 		"start": "vinext start"
 	},
 	"dependencies": {
