@@ -1,0 +1,17 @@
+version: 1
+frontend:
+    phases:
+        preBuild:
+            commands:
+                - command -v bun >/dev/null 2>&1 || npm install -g bun
+                - bun install --frozen-lockfile
+        build:
+            commands:
+                - bun run build
+    artifacts:
+        baseDirectory: dist/client
+        files:
+            - "**/*"
+    cache:
+        paths:
+            - node_modules/**/*
